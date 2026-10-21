@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use okf-mcp in your work, please cite it as below."
+type: software
+title: "okf-mcp: an MCP server for Open Knowledge Format (OKF) bundles"
+abstract: >-
+  Exposes okf-ingest's deterministic consume verbs (search, context, graph
+  impact, diff, doctor, trust, attested computations) over one or more OKF
+  bundles as read-only Model Context Protocol tools.
+authors:
+  - family-names: Jakel
+    given-names: Travis S.
+version: 0.5.1
+license: Apache-2.0
+repository-code: "https://github.com/travisjakel/okf-mcp"
+keywords:
+  - open-knowledge-format
+  - okf
+  - model-context-protocol
+  - mcp
+  - knowledge-graph
+references:
+  - type: software
+    title: okf-ingest
+    authors:
+      - family-names: Jakel
+        given-names: Travis S.
+    repository-code: "https://github.com/travisjakel/okf-ingest"
+  - type: standard
+    title: "Open Knowledge Format (OKF) specification"
+    version: "0.2"
+    authors:
+      - name: Google Cloud
+    url: "https://github.com/GoogleCloudPlatform/open-knowledge-format"
