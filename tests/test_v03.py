@@ -113,6 +113,9 @@ def test_current_only_search_and_context(reg):
     assert {"old.md", "odd.md", "new.md"} <= set(every)
     cur = [h["path"] for h in R.search(reg, "margin", current_only=True)]
     assert "old.md" not in cur and "odd.md" not in cur and "new.md" in cur
+    # rewritten.md carries NO status. Absent means stable (SPEC 5.4), so the
+    # filter keeps it; 0.6.0 dropped it (a NULL predicate, not a FALSE one).
+    assert "rewritten.md" in cur
     # default context keeps everything and annotates it
     ctx = R.context(reg, max_tokens=10 ** 6)
     assert {"old.md", "odd.md"} <= set(ctx["included"])
@@ -130,6 +133,7 @@ def test_trust_and_attestable(reg):
     assert t["old.md"]["is_current"] is False and t["old.md"]["superseded_by"] == "new.md"
     assert t["odd.md"]["is_current"] is False and t["odd.md"]["status_raw"] == "archived"
     assert t["new.md"]["is_current"] is True
+    assert t["rewritten.md"]["status"] is None and t["rewritten.md"]["is_current"] is True
     # SPEC 5.3: a review older than generated.at does not count
     assert t["rewritten.md"]["trust_tier"] == "unverified"
     c = R.computations(reg)

@@ -254,8 +254,11 @@ def _columns(b: Bundle, table: str) -> set:
 
 # What the SPEC 5.4 filter to current knowledge leaves out: a deprecated
 # concept, and a concept whose `status` is outside draft/stable/deprecated.
-_NOT_CURRENT = ("(status = 'deprecated' OR (status IS NULL AND status_raw IS NOT NULL "
-                "AND status_raw <> ''))")
+# coalesce() on purpose: with a bare `status = 'deprecated'` the predicate is
+# NULL for a concept with no status, `NOT NULL` is NULL, and the filter drops
+# it (0.6.0 did, and reported is_current as null).
+_NOT_CURRENT = ("(coalesce(status, '') = 'deprecated' OR "
+                "(status IS NULL AND coalesce(status_raw, '') <> ''))")
 
 
 def list_bundles(reg: BundleRegistry) -> list[dict]:

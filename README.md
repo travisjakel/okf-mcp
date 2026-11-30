@@ -34,7 +34,7 @@ still answer the legacy `initialize` handshake, so pre-2026 clients keep
 working. For environments pinned to SDK v1, install `okf-mcp==0.3.1`.
 
 ```bash
-pip install okf-mcp        # depends on okf-ingest >= 0.14.0 and mcp >= 2
+pip install okf-mcp        # depends on okf-ingest >= 0.14.1 and mcp >= 2
 
 # one or more bundles: directories, okf-ingest .duckdb catalogs and/or remote
 # bundles, optionally named (first one is the default target)
